@@ -8,12 +8,6 @@ const nav=$(".nav"),bg=$(".nav__burger"),abre=v=>{nav.classList.toggle("open",v)
 bg.onclick=()=>abre(!nav.classList.contains("open"));$$(".nav__mobile a").forEach(a=>a.onclick=()=>abre(false));
 // a corrente corre pelas letras de novo com o mouse ou o toque
 const lg=$(".topo__l"),t0=performance.now(),corre=()=>{if(performance.now()-t0<3400||lg.classList.contains("de-novo"))return;lg.classList.add("de-novo");setTimeout(()=>lg.classList.remove("de-novo"),1200)};lg.onpointerenter=corre;lg.onclick=corre;
-// quadro de força
-const ch=$$(".chave"),junta=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" e "+l.at(-1);
-const conta=()=>{const on=ch.filter(c=>c.getAttribute("aria-pressed")=="true").map(c=>c.dataset.m),t=junta(on);$(".carga").style.setProperty("--n",on.length?.14+.86*on.length/ch.length:0);
-$("[data-lig]").textContent=on.length==ch.length?"Força total: os oito treinos ligados.":on.length?"Ligado: "+t+".":"Tudo desligado. Ligue uma chave.";
-liga($("[data-envia]"),on.length?`Olá! Vi o site da Power e quero saber sobre ${t}. Como funciona?`:"Olá! Vi o site da Power e quero saber como começar a treinar.")};
-ch.forEach(c=>c.onclick=()=>{c.setAttribute("aria-pressed",c.getAttribute("aria-pressed")!="true");conta()});conta();
 // horário de Lavras
 const S=[5,22.5],H={0:[8,12],1:S,2:S,3:S,4:S,5:[5,21.5],6:[7,13]},D=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"],f=h=>(h|0)+"h"+(h%1?"30":"");
 let hoje=0,agora=0,sel=null;
@@ -30,3 +24,5 @@ const calmo=matchMedia("(prefers-reduced-motion:reduce)").matches,sobe=b=>{const
 const olho=new IntersectionObserver(es=>es.forEach(({isIntersecting:v,target:e})=>{if(!v)return;olho.unobserve(e);e.classList.add("v");if(!calmo)e.querySelectorAll("[data-n]").forEach(sobe)}),{threshold:.12,rootMargin:"0px 0px -5% 0px"});
 $$("[data-v],[data-w]").forEach(e=>olho.observe(e));
 new IntersectionObserver(([e])=>{nav.classList.toggle("s",!e.isIntersecting);$(".wa").classList.toggle("off",e.isIntersecting)},{rootMargin:"-68px 0px 0px"}).observe(lg)}
+/* o que tem: os itens entram uma vez */
+;(()=>{const s=document.querySelector(".oq"),g=s&&s.querySelector(".oq__g");if(!g||!("IntersectionObserver" in window))return;s.classList.add("esp");const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){o.disconnect();s.classList.remove("esp")}},{threshold:.12});o.observe(g)})();
